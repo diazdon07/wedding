@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-script: 'Alex Brush', cursive;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #2D3748;
+    background-color: #FAF7F7;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9f1239;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EBEB;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9B3BD;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4919E;
+}
+
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-photo {
+  animation: hero-drift 24s ease-out forwards;
+}
+
+.hero-line {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 0.12s; }
+.hero-delay-2 { animation-delay: 0.28s; }
+.hero-delay-3 { animation-delay: 0.44s; }
+.hero-delay-4 { animation-delay: 0.6s; }
+.hero-delay-5 { animation-delay: 0.76s; }
+
+.tick {
+  animation: tick-in 0.35s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready main > section:not(:first-child):not(.is-in) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  html.motion-ready main > section.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.motion-ready main > section.is-in .grid > * {
+    animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.motion-ready main > section.is-in .grid > *:nth-child(2) { animation-delay: 0.08s; }
+  html.motion-ready main > section.is-in .grid > *:nth-child(3) { animation-delay: 0.16s; }
+  html.motion-ready main > section.is-in .grid > *:nth-child(4) { animation-delay: 0.24s; }
+  html.motion-ready main > section.is-in .grid > *:nth-child(5) { animation-delay: 0.32s; }
+  html.motion-ready main > section.is-in .grid > *:nth-child(6) { animation-delay: 0.4s; }
+}
+
