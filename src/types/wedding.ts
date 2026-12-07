@@ -58,6 +58,5 @@ export interface WeddingParent {
 export interface WeddingPartyMember {
   name: string;
   role: string;
-  bio: string;
   side: 'bride' | 'groom';
 }

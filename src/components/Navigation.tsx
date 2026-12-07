@@ -43,7 +43,7 @@ export function Navigation({
   }, [menuOpen]);
 
   useEffect(() => {
-    weddingMusic.prepare(config.musicUrl ?? '');
+    weddingMusic.startOnVisit(config.musicUrl ?? '');
     return weddingMusic.subscribe((playing, error) => {
       setIsAudioPlaying(playing);
       setMusicError(error);

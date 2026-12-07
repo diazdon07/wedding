@@ -179,7 +179,7 @@ export function ScheduleDetails({ config }: ScheduleDetailsProps) {
               <img
                 src={config.attireImage}
                 alt="What to wear"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-rose-300">

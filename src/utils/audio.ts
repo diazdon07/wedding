@@ -104,6 +104,7 @@ class WeddingMusic {
   private player: YtPlayer | null = null;
   private mountToken = 0;
   private listeners = new Set<MusicListener>();
+  private gestureUnlock: (() => void) | null = null;
 
   subscribe(listener: MusicListener): () => void {
     this.listeners.add(listener);
@@ -131,8 +132,47 @@ class WeddingMusic {
     void this.mountPlayer(id);
   }
 
+  /** Begin playback as soon as the page opens. */
+  startOnVisit(url: string) {
+    const next = url.trim();
+    if (!next) return;
+    if (this.desiredPlay && this.url === next) {
+      if (!this.playing) this.listenForGesture();
+      return;
+    }
+    this.prepare(next);
+    if (!this.url) return;
+    this.desiredPlay = true;
+    this.error = null;
+    if (this.videoId) this.startYoutube();
+    else void this.playFile(false);
+    this.listenForGesture();
+  }
+
+  private clearGestureUnlock() {
+    if (!this.gestureUnlock) return;
+    window.removeEventListener('pointerdown', this.gestureUnlock, true);
+    window.removeEventListener('keydown', this.gestureUnlock, true);
+    this.gestureUnlock = null;
+  }
+
+  /** Browsers can block sound until the first tap. Resume on that gesture. */
+  private listenForGesture() {
+    if (this.gestureUnlock || this.playing) return;
+    const resume = () => {
+      this.clearGestureUnlock();
+      if (!this.desiredPlay || this.playing) return;
+      if (this.videoId) this.startYoutube();
+      else void this.playFile(false);
+    };
+    this.gestureUnlock = resume;
+    window.addEventListener('pointerdown', resume, true);
+    window.addEventListener('keydown', resume, true);
+  }
+
   private destroyPlayer() {
     this.mountToken += 1;
+    this.clearGestureUnlock();
     this.ready = false;
     this.desiredPlay = false;
     this.playing = false;
@@ -152,7 +192,7 @@ class WeddingMusic {
     if (token !== this.mountToken || !window.YT?.Player) return;
 
     const host = document.createElement('div');
-    // A fully hidden player is treated as silent. Keep it in view, nearly invisible.
+    // A fully hidden player is treated as silent. Keep it in view, invisible.
     host.style.cssText =
       'position:fixed;width:200px;height:113px;left:0;bottom:0;opacity:0.02;pointer-events:none;z-index:1;';
     const slot = document.createElement('div');
@@ -169,6 +209,7 @@ class WeddingMusic {
         origin: window.location.origin,
         widget_referrer: window.location.href,
         rel: 0,
+        autoplay: 1,
         playsinline: 1,
         loop: 1,
         playlist: id,
@@ -213,7 +254,9 @@ class WeddingMusic {
           if (state === 1) {
             this.player?.unMute();
             this.player?.setVolume(100);
-            if (this.error) {
+            this.clearGestureUnlock();
+            if (!this.playing || this.error) {
+              this.playing = true;
               this.error = null;
               this.emit();
             }
@@ -237,7 +280,7 @@ class WeddingMusic {
     this.player.pauseVideo();
   }
 
-  private async playFile() {
+  private async playFile(reportBlock = true) {
     if (!this.audio) {
       const audio = new Audio(this.url);
       audio.loop = true;
@@ -264,7 +307,9 @@ class WeddingMusic {
       this.error = null;
     } catch {
       this.playing = false;
-      this.error = 'The browser blocked playback. Press the music button again.';
+      if (reportBlock) {
+        this.error = 'The browser blocked playback. Press the music button again.';
+      }
     }
     this.emit();
   }
@@ -273,7 +318,8 @@ class WeddingMusic {
     this.prepare(url);
     if (!this.url) return false;
 
-    this.desiredPlay = !this.desiredPlay;
+    this.clearGestureUnlock();
+    this.desiredPlay = !this.playing;
     this.error = null;
 
     if (!this.desiredPlay) {

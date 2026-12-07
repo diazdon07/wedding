@@ -20,9 +20,6 @@ function MemberTile({ member }: { member: WeddingPartyMember }) {
       <p className="text-[11px] uppercase tracking-wider text-rose-700 font-semibold">
         {member.role}
       </p>
-      {member.bio.trim() && (
-        <p className="text-xs text-slate-600 font-light leading-relaxed mt-2">{member.bio}</p>
-      )}
     </div>
   );
 }
@@ -34,12 +31,9 @@ function PrincipalCard({ member }: { member: WeddingPartyMember }) {
         {member.name.charAt(0)}
       </div>
       <h3 className="text-2xl font-serif text-slate-900 mb-1">{member.name}</h3>
-      <p className="text-xs uppercase tracking-[0.2em] text-rose-700 font-semibold mb-3">
+      <p className="text-xs uppercase tracking-[0.2em] text-rose-700 font-semibold">
         {member.role}
       </p>
-      {member.bio.trim() && (
-        <p className="text-sm text-slate-600 font-light leading-relaxed">{member.bio}</p>
-      )}
     </div>
   );
 }

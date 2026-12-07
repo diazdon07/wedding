@@ -89,13 +89,13 @@ export function PhotoGallery({ photos, onLikePhoto }: PhotoGalleryProps) {
                 type="button"
                 onClick={() => setLightboxIndex(index)}
                 aria-label={`View ${photo.title}`}
-                className="aspect-[4/3] w-full overflow-hidden cursor-pointer relative bg-rose-50 block"
+                className="aspect-[3/3] w-full overflow-hidden cursor-pointer relative bg-rose-50 block"
               >
                 <img
                   src={photo.url}
                   alt={photo.title}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 object-[0_30%]"
                 />
 
                 {/* Subtle Hover Scrim */}
@@ -214,21 +214,23 @@ export function PhotoGallery({ photos, onLikePhoto }: PhotoGalleryProps) {
             </div>
 
             {/* Bottom info bar */}
-            <div className="mt-4 text-center text-white max-w-lg">
+            <div className="mt-4 text-center text-white max-w-lg px-2">
               <h3 className="text-xl font-serif">{currentLightboxPhoto.title}</h3>
-              <div className="flex items-center justify-center gap-3 text-xs text-slate-300 mt-1">
+              <div className="mt-1 flex flex-col items-center gap-1.5 text-xs text-slate-300 md:flex-row md:justify-center md:gap-3">
                 <span>{currentLightboxPhoto.date || 'Carmel Valley, California'}</span>
-                <span aria-hidden="true">·</span>
-                <span>Photo {lightboxIndex + 1} of {filteredPhotos.length}</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => onLikePhoto(currentLightboxPhoto.id)}
-                  className="inline-flex items-center gap-1 text-rose-300 hover:text-rose-200"
-                >
-                  <Heart className="w-3.5 h-3.5 fill-rose-300" />
-                  <span>{currentLightboxPhoto.likes} Likes</span>
-                </button>
+                <span aria-hidden="true" className="hidden md:inline">·</span>
+                <div className="flex items-center justify-center gap-3">
+                  <span>Photo {lightboxIndex + 1} of {filteredPhotos.length}</span>
+                  <span aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => onLikePhoto(currentLightboxPhoto.id)}
+                    className="inline-flex items-center gap-1 text-rose-300 hover:text-rose-200"
+                  >
+                    <Heart className="w-3.5 h-3.5 fill-rose-300" />
+                    <span>{currentLightboxPhoto.likes} Likes</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
