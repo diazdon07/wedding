@@ -95,6 +95,7 @@ export function Navigation({
             type="button"
             onClick={toggleMusic}
             disabled={!hasMusic}
+            data-music-toggle=""
             title={musicError ?? (isAudioPlaying ? 'Pause music' : 'Play music')}
             className={`p-2 rounded-full transition-colors disabled:opacity-40 ${
               solid ? 'text-slate-500 hover:text-rose-700 hover:bg-rose-50' : 'text-white/90 hover:bg-white/15'

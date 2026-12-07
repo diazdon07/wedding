@@ -104,7 +104,7 @@ class WeddingMusic {
   private player: YtPlayer | null = null;
   private mountToken = 0;
   private listeners = new Set<MusicListener>();
-  private gestureUnlock: (() => void) | null = null;
+  private gestureUnlock: ((event: Event) => void) | null = null;
 
   subscribe(listener: MusicListener): () => void {
     this.listeners.add(listener);
@@ -120,13 +120,15 @@ class WeddingMusic {
   prepare(url: string) {
     const next = url.trim();
     const id = youtubeVideoId(next);
-    this.url = next;
     if (!id) {
-      this.destroyPlayer();
+      if (this.player || this.host || this.videoId) this.destroyPlayer();
+      this.url = next;
       this.videoId = '';
       return;
     }
+    this.url = next;
     if (id === this.videoId && (this.player || this.host)) return;
+    this.audio?.pause();
     this.destroyPlayer();
     this.videoId = id;
     void this.mountPlayer(id);
@@ -136,17 +138,23 @@ class WeddingMusic {
   startOnVisit(url: string) {
     const next = url.trim();
     if (!next) return;
-    if (this.desiredPlay && this.url === next) {
-      if (!this.playing) this.listenForGesture();
-      return;
-    }
-    this.prepare(next);
+    if (!(this.desiredPlay && this.url === next)) this.prepare(next);
     if (!this.url) return;
     this.desiredPlay = true;
     this.error = null;
+    if (this.isAudible()) {
+      this.playing = true;
+      this.emit();
+      return;
+    }
     if (this.videoId) this.startYoutube();
     else void this.playFile(false);
     this.listenForGesture();
+  }
+
+  private isAudible(): boolean {
+    if (this.audio && !this.videoId) return !this.audio.paused && !this.audio.ended;
+    return this.playing;
   }
 
   private clearGestureUnlock() {
@@ -158,10 +166,12 @@ class WeddingMusic {
 
   /** Browsers can block sound until the first tap. Resume on that gesture. */
   private listenForGesture() {
-    if (this.gestureUnlock || this.playing) return;
-    const resume = () => {
+    if (this.gestureUnlock || this.isAudible()) return;
+    const resume = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-music-toggle]')) return;
       this.clearGestureUnlock();
-      if (!this.desiredPlay || this.playing) return;
+      if (!this.desiredPlay || this.isAudible()) return;
       if (this.videoId) this.startYoutube();
       else void this.playFile(false);
     };
@@ -280,31 +290,67 @@ class WeddingMusic {
     this.player.pauseVideo();
   }
 
-  private async playFile(reportBlock = true) {
-    if (!this.audio) {
-      const audio = new Audio(this.url);
-      audio.loop = true;
-      audio.preload = 'auto';
-      audio.addEventListener('playing', () => {
-        if (!this.desiredPlay) {
-          this.audio?.pause();
-          return;
-        }
-        this.playing = true;
-        this.error = null;
-        this.emit();
-      });
-      audio.addEventListener('error', () => {
-        this.playing = false;
-        this.error = 'This audio link could not be played. Use a direct .mp3 file or a YouTube link.';
-        this.emit();
-      });
-      this.audio = audio;
-    }
+  private fileUrl(): string {
     try {
-      await this.audio.play();
+      return new URL(this.url, window.location.href).href;
+    } catch {
+      return this.url;
+    }
+  }
+
+  private ensureAudio(): HTMLAudioElement {
+    const src = this.fileUrl();
+    if (this.audio && this.audio.src === src) return this.audio;
+    this.audio?.pause();
+    this.audio?.remove();
+    const audio = document.createElement('audio');
+    audio.src = src;
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.autoplay = true;
+    audio.setAttribute('playsinline', '');
+    audio.style.cssText =
+      'position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:0.02;pointer-events:none;';
+    audio.addEventListener('playing', () => {
+      if (!this.desiredPlay) {
+        audio.pause();
+        return;
+      }
       this.playing = true;
       this.error = null;
+      this.clearGestureUnlock();
+      this.emit();
+    });
+    audio.addEventListener('pause', () => {
+      if (this.desiredPlay) return;
+      this.playing = false;
+      this.emit();
+    });
+    audio.addEventListener('error', () => {
+      this.playing = false;
+      this.desiredPlay = false;
+      this.error = 'This audio file could not be played.';
+      this.emit();
+    });
+    document.body.appendChild(audio);
+    this.audio = audio;
+    return audio;
+  }
+
+  private async playFile(reportBlock = true) {
+    const audio = this.ensureAudio();
+    audio.muted = false;
+    audio.volume = 1;
+    try {
+      await audio.play();
+      if (!this.desiredPlay) {
+        audio.pause();
+        this.playing = false;
+      } else {
+        this.playing = true;
+        this.error = null;
+        this.clearGestureUnlock();
+      }
     } catch {
       this.playing = false;
       if (reportBlock) {
@@ -318,11 +364,12 @@ class WeddingMusic {
     this.prepare(url);
     if (!this.url) return false;
 
+    const shouldPlay = !this.isAudible();
+    this.desiredPlay = shouldPlay;
     this.clearGestureUnlock();
-    this.desiredPlay = !this.playing;
     this.error = null;
 
-    if (!this.desiredPlay) {
+    if (!shouldPlay) {
       this.playing = false;
       if (this.videoId) this.stopYoutube();
       else this.audio?.pause();
@@ -330,16 +377,14 @@ class WeddingMusic {
       return false;
     }
 
-    this.playing = true;
-    this.emit();
-
     if (this.videoId) {
       this.startYoutube();
+      this.playing = true;
+      this.emit();
       return true;
     }
 
     await this.playFile();
-    if (!this.playing) this.desiredPlay = false;
     return this.playing;
   }
 }

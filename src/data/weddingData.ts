@@ -1,4 +1,5 @@
 import { WeddingConfig, GalleryPhoto, GuestWish, ScheduleEvent, WeddingParent, WeddingPartyMember } from '../types/wedding';
+import weddingMusic from '../assets/music/thousanyears.mp3';
 import hero from '../assets/images/hero_wedding_couple_1792997128681.jpg';
 import ceremonyVenue from '../assets/images/wedding_ceremony_venue_1792997128663.jpg';
 import receptionDinner from '../assets/images/wedding_reception_dinner_1792997131311.jpg';
@@ -38,7 +39,7 @@ export const defaultWeddingConfig: WeddingConfig = {
   heroQuote: 'He has made everything beautiful in its time.',
   heroQuoteAuthor: 'Ecclesiastes 3:11',
   // Paste a YouTube link or a direct audio file URL (.mp3, .ogg, .m4a).
-  musicUrl: 'https://www.youtube.com/watch?v=QgaTQ5-XfMM&list=RDQgaTQ5-XfMM&start_radio=1',
+  musicUrl: weddingMusic,
 };
 
 export const initialGalleryPhotos: GalleryPhoto[] = [

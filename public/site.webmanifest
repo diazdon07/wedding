@@ -1,0 +1,28 @@
+{
+  "name": "Don & Mich — January 16, 2027",
+  "short_name": "Don & Mich",
+  "description": "Wedding of Don and Mich on January 16, 2027 in Lipa City.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F7",
+  "theme_color": "#9f1239",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
