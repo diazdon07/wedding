@@ -8,6 +8,12 @@ interface HeroProps {
 }
 
 export function Hero({ config }: HeroProps) {
+  const groomSeconds = Math.max(1.1, config.groomName.length * 0.34);
+  const brideSeconds = Math.max(1.1, config.brideName.length * 0.34);
+  const ampSeconds = 0.7;
+  const ampDelay = groomSeconds * 0.78;
+  const brideDelay = ampDelay + ampSeconds * 0.72;
+
   const weddingDateObj = new Date(config.weddingDate);
   const formattedDate = isNaN(weddingDateObj.getTime())
     ? 'September 18, 2027'
@@ -38,11 +44,33 @@ export function Hero({ config }: HeroProps) {
           Together with their families
         </p>
 
-        {/* Couple Names */}
-        <h1 className="hero-line hero-delay-1 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-normal tracking-wide text-white drop-shadow-md mb-6 [text-wrap:balance]">
-          <span className="block sm:inline">{config.groomName}</span>
-          <span className="inline-block mx-3 text-rose-300 font-script text-3xl sm:text-5xl">&</span>
-          <span className="block sm:inline">{config.brideName}</span>
+        {/* Couple Names, written on like a signature */}
+        <h1 className="mb-6 text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-[1.15] text-white">
+          <span
+            className="hero-write block sm:inline"
+            style={{ animationDuration: `${groomSeconds}s` }}
+          >
+            {config.groomName}
+          </span>
+          <span
+            className="hero-write mx-2 inline-block text-[0.62em] sm:mx-4"
+            style={{
+              animationDuration: `${ampSeconds}s`,
+              animationDelay: `${ampDelay}s`,
+              ['--ink' as string]: '#fda4af',
+            }}
+          >
+            &
+          </span>
+          <span
+            className="hero-write block sm:inline"
+            style={{
+              animationDuration: `${brideSeconds}s`,
+              animationDelay: `${brideDelay}s`,
+            }}
+          >
+            {config.brideName}
+          </span>
         </h1>
 
         {/* Date & Location unboxed metadata */}
