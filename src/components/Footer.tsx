@@ -40,7 +40,7 @@ export function Footer({ config }: FooterProps) {
           <a href="#schedule" className="hover:text-rose-300 transition-colors">Schedule</a>
           <a href="#gallery" className="hover:text-rose-300 transition-colors">Gallery</a>
           <a href="#guestbook" className="hover:text-rose-300 transition-colors">Guestbook</a>
-          <a href="#parents" className="hover:text-rose-300 transition-colors">Parents</a>
+          <a href="#entourage" className="hover:text-rose-300 transition-colors">Entourage</a>
         </div>
 
         <div className="w-16 h-px bg-slate-800 mx-auto mb-8" />

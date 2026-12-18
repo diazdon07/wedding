@@ -77,15 +77,8 @@ export default function App() {
         <CountdownTimer config={config} />
         <OurStory config={config} />
         <ScheduleDetails config={config} />
-<<<<<<< HEAD
         <Entourage config={config} />
         <PhotoGallery photos={photos} onLikePhoto={handleLikePhoto} />
-        {/* <Guestbook config={config} wishes={initialGuestWishes} /> */}
-=======
-        <Guestbook config={config} wishes={initialGuestWishes} />
-        <Entourage config={config} />
-        <PhotoGallery photos={photos} onLikePhoto={handleLikePhoto} />
->>>>>>> 886ab78c5a7e3e1c631b98aa93f94d755fcf5c4c
         <FAQSection />
       </main>
 
