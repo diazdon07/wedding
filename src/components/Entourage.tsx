@@ -229,7 +229,7 @@ export function Entourage({ config }: EntourageProps) {
           <div>
             <div className="text-center mb-8">
               <p className="text-xs uppercase tracking-[0.2em] text-rose-700 font-semibold mb-1">
-                Bride
+                Bridesmaids
               </p>
               <h3 className="text-2xl md:text-3xl font-serif text-slate-900">{`${bride}'s Side`}</h3>
             </div>
@@ -242,7 +242,7 @@ export function Entourage({ config }: EntourageProps) {
           <div>
             <div className="text-center mb-8">
               <p className="text-xs uppercase tracking-[0.2em] text-rose-700 font-semibold mb-1">
-                Groom
+                Groomsmen
               </p>
               <h3 className="text-2xl md:text-3xl font-serif text-slate-900">{`${groom}'s Side`}</h3>
             </div>
