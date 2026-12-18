@@ -74,13 +74,14 @@ export const initialScheduleEvents: ScheduleEvent[] = [
     time: '3:00 AM - 9:00 AM',
     title: 'Wedding Preparation',
     location: 'Luntian Resort & Restaurant',
-    description: 'From setting up the ceremony and reception venues to getting the bride, groom, bridesmaids, and groomsmen ready—relive every behind-the-scenes moment through our final wedding photos and highlight film.',
+    description: 'From setting up the ceremony and reception venues to getting the bride, groom, families, and bridal party ready—relive every behind-the-scenes moment through our final wedding photos and highlight film.',
   },
   {
     time: '9:00 AM - 10:00 AM',
     title: 'The Wedding Ceremony',
     location: 'Metropolitan Cathedral of San Sebastian',
     description: 'Processional, wedding mass, exchange of vows, ring exchange, and the official pronouncement by the priest.',
+    dressCodeNote: 'A gentle reminder to please arrive 30 minutes earlier than the scheduled time, as advised by the church. Thank you for your understanding and cooperation!',
   },
   {
     time: '10:00 AM - 12:00 PM',
@@ -115,28 +116,74 @@ export const initialGuestWishes: GuestWish[] = [
 ];
 
 export const brideParents: WeddingParent[] = [
-  { role: 'Mother of the Bride.', name: 'Arlene Narzoles' },
-  { role: 'Father of the Bride', name: 'Ruel Narzoles' },
+  { role: 'Mother of the Bride', name: 'Mrs. Arlene Narzoles' },
+  { role: 'Father of the Bride', name: 'Mr. Ruel Narzoles' },
 ];
 
 export const groomParents: WeddingParent[] = [
-  { role: 'Mother of the Groom', name: 'Gina Diaz' },
-  { role: 'Father of the Groom', name: 'Errol Diaz' },
+  { role: 'Mother of the Groom', name: 'Mrs. Gina Diaz' },
+  { role: 'Father of the Groom', name: 'Mr. Errol Diaz' },
 ];
 
+export const principalSponsors: { mr?: string; mrs?: string }[] = [
+  { mr: 'Mr. Danilo B. Tapay', mrs: 'Mrs. Thelma B. Tapay' },
+  { mr: 'Mr. Rodney D. Dela Peña', mrs: 'Mrs. Moonyeen V. Dela Peña' },
+  { mr: 'Mr. Dominador Rodelas', mrs: 'Mrs. Rizalina Rodelas' },
+  { mr: 'Mr. Marlowe L. Tagle', mrs: 'Mrs. Jelyn May D. Tagle' },
+  { mr: 'Mr. Jessie Moresco', mrs: 'Mrs. Anne Moresco' },
+  { mr: 'Mr. Dyann Sebastian', mrs: 'Mrs. Marites Sebastian' },
+  { mr: 'Ferdinand Cangayao ' },
+  { mrs: 'Mrs. Emeteria G. Taburnal' },
+  { mrs: 'Mrs. Crispina Rodelas' },
+  { mrs: 'Mrs. Aida Ponce' },
+  { mrs: 'Mrs. Marilou M. Lucis' },
+  { mrs: 'Mrs.  Evelyn S. Quinan' },
+];
+
+export const entouragePairs: { title: string; roleDescription: string; members: WeddingPartyMember[] }[] = [
+  {
+    title: 'Candle',
+    roleDescription: 'To Light Our Path',
+    members: [
+      { name: 'Pamela Angela Bautista', role: 'Candle', side: 'bride' },
+      { name: 'John Heinric Taguinod', role: 'Candle', side: 'groom' },
+    ],
+  },
+  {
+    title: 'Veil',
+    roleDescription: 'To Clothe Us As One',
+    members: [
+      { name: 'Shane Karelle Marquez', role: 'Veil', side: 'bride' },
+      { name: 'Eriko Morales Bato', role: 'Veil', side: 'groom' },
+    ],
+  },
+  {
+    title: 'Cord',
+    roleDescription: 'To Bind Us Together',
+    members: [
+      { name: 'Francine Capis', role: 'Cord', side: 'bride' },
+      { name: 'Carl Cayetano', role: 'Cord', side: 'groom' },
+    ],
+  },
+];
+
+export const juniorEntourage: WeddingPartyMember[] = [
+  { name: 'Wisteria Harmony I. Diaz', role: 'Ring Bearer', description: 'To Carry Our Symbol of Love', side: 'bride' },
+  { name: 'Denise S. Tuozo', role: 'Arrhae Bearer', description: 'To Carry Our Symbol of Treasure', side: 'bride' },
+  { name: 'Paul Marcus S. Cruz', role: 'Escort', description: 'To Walk With Us Down The Aisle', side: 'groom' },
+];
+
+export const flowerGirls: string[] = ['Celestine S. Cruz', 'Chelsea Cloud S. Cruz', 'Janella S. Tuozo'];
+
 export const weddingPartyMembers: WeddingPartyMember[] = [
-  { name: 'Lizel', role: 'Maid of Honor', side: 'bride' },
-  { name: 'Kevin Jacobe Ballesteros', role: 'Best Man', side: 'groom' },
-  { name: 'Shane', role: 'Bridesmaid', side: 'bride' },
-  { name: 'Eriko Morales Bato', role: 'Groomsman', side: 'groom' },
-  { name: 'Franicine', role: 'Bridesmaid', side: 'bride' },
-  { name: 'Jhon Josep Balmes', role: 'Groomsman', side: 'groom' },
-  { name: 'Pamela', role: 'Bridesmaid', side: 'bride' },
-  { name: 'Carl Cayetano', role: 'Groomsman', side: 'groom' },
+  { name: 'Lizel Reyes', role: 'Maid of Honor', side: 'bride' },
+  { name: 'Kevin Jacob Ballesteros', role: 'Best Man', side: 'groom' },
+  { name: 'John Joseph Balmes', role: 'Groomsman', side: 'groom' },
   { name: 'Yoko Mishima', role: 'Bridesmaid', side: 'bride' },
-  { name: 'Henric Taguinod', role: 'Groomsman', side: 'groom' },
-  { name: 'Rae Vincente Poblacion', role: 'Groomsman', side: 'groom' },
+  { name: 'Rae Vincent Poblacion', role: 'Groomsman', side: 'groom' },
   { name: 'Josef Rocela', role: 'Groomsman', side: 'groom' },
+  { name: 'Roxane Ramiento', role: 'Bridesmaid', side: 'bride' },
+  { name: 'Ree Jean De Chavez ', role: 'Bridesmaid', side: 'bride' },
 ];
 
 export const faqItems = [

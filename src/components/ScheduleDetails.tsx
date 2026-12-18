@@ -157,7 +157,7 @@ export function ScheduleDetails({ config }: ScheduleDetailsProps) {
                 A family-friendly resort, dining spot, and event venue. It combines pool recreation and overnight rooms with space for celebrations like weddings, birthdays, and reunions.
               </p>
               <div className="flex items-center justify-between pt-4 border-t border-rose-100/70">
-                <span className="text-xs text-slate-600 font-medium">Cocktails begin at {config.receptionTime}</span>
+                <span className="text-xs text-slate-600 font-medium">Reception begins at {config.receptionTime}</span>
                 <a
                   href={receptionMapsUrl}
                   target="_blank"

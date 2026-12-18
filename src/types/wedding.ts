@@ -59,4 +59,5 @@ export interface WeddingPartyMember {
   name: string;
   role: string;
   side: 'bride' | 'groom';
+  description?: string;
 }

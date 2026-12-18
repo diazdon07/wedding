@@ -18,8 +18,7 @@ import { OurStory } from './components/OurStory';
 import { ScheduleDetails } from './components/ScheduleDetails';
 import { PhotoGallery } from './components/PhotoGallery';
 import { Guestbook } from './components/Guestbook';
-import { Parents } from './components/Parents';
-import { WeddingParty } from './components/WeddingParty';
+import { Entourage } from './components/Entourage';
 import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 
@@ -80,8 +79,7 @@ export default function App() {
         <ScheduleDetails config={config} />
         <PhotoGallery photos={photos} onLikePhoto={handleLikePhoto} />
         <Guestbook config={config} wishes={initialGuestWishes} />
-        <Parents config={config} />
-        <WeddingParty config={config} />
+        <Entourage config={config} />
         <FAQSection />
       </main>
 
