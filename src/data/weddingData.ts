@@ -35,7 +35,7 @@ export const defaultWeddingConfig: WeddingConfig = {
   dressCode: 'Formal Attire & Casual',
   attireImage: weddingImages.attire,
   attireDescription:
-    `Dress for a long celebration, from the ceremony through lunch and dancing. Principal sponsors are kindly requested to wear formal attire, while guests may dress in semi-formal or smart casual. Our suggested colors are optional, so feel free to wear any color you love. We can't wait to celebrate with you!`,
+    `Principal sponsors are kindly requested to wear formal attire, while guests may dress in semi-formal or smart casual. Our suggested colors are optional, so feel free to wear any color you love. We can't wait to celebrate with you!`,
   heroQuote: 'He has made everything beautiful in its time.',
   heroQuoteAuthor: 'Ecclesiastes 3:11',
   // Paste a YouTube link or a direct audio file URL (.mp3, .ogg, .m4a).
@@ -74,20 +74,20 @@ export const initialScheduleEvents: ScheduleEvent[] = [
     time: '3:00 AM - 9:00 AM',
     title: 'Wedding Preparation',
     location: 'Luntian Resort & Restaurant',
-    description: 'From setting up the ceremony and reception venues to getting the bride, groom, families, and bridal party ready—relive every behind-the-scenes moment through our final wedding photos and highlight film.',
+    description: 'A glimpse into the moments before we said “I do.” From the bride and groom getting ready to the preparations of our families, bridesmaids, and groomsmen, relive the excitement, joy, and little details that made our wedding day truly special.',
   },
   {
     time: '9:00 AM - 10:00 AM',
     title: 'The Wedding Ceremony',
     location: 'Metropolitan Cathedral of San Sebastian',
-    description: 'Processional, wedding mass, exchange of vows, ring exchange, and the official pronouncement by the priest.',
+    description: `The beautiful moments of our journey to forever—from the processional and Holy Mass to the exchange of vows and rings, ending with the priest's joyful pronouncement of us as husband and wife.`,
     dressCodeNote: 'A gentle reminder to please arrive 30 minutes earlier than the scheduled time, as advised by the church. Thank you for your understanding and cooperation!',
   },
   {
     time: '10:00 AM - 12:00 PM',
     title: 'Wedding Reception',
     location: 'Luntian Resort & Restaurant',
-    description: 'Signature bride & groom cocktails, Ceremonial Lunch, and Wedding Dance.',
+    description: 'A joyful celebration filled with signature bride and groom cocktails, a ceremonial lunch, and our wedding dance. Get ready for exciting activities, lots of laughter, and special moments that everyone can enjoy! ❤️',
   },
 ];
 
