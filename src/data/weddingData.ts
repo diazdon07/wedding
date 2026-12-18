@@ -202,8 +202,7 @@ export const faqItems = [
   },
   {
     question: `Is there anything you'd like us to give you as a wedding gift?`,
-    answer: `Your presence and prayers are already the greatest gifts we could ever ask for. But if you wish to give us something more, a monetary gift is one we suggest as we begin building our future together. With love and gratitude, thank you for being part of our special day
-`,
+    answer: `Your presence and prayers are already the greatest gifts we could ever ask for. But if you wish to give us something more, a monetary gift is one we suggest as we begin building our future together. With love and gratitude, thank you for being part of our special day.`,
   },
   {
     question: 'How do I share dietary restrictions?',
