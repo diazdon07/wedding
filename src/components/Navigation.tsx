@@ -13,7 +13,7 @@ const links = [
   { href: '#gallery', label: 'Gallery' },
   { href: '#details', label: 'Venue' },
   { href: '#guestbook', label: 'Wishes' },
-  { href: '#parents', label: 'Parents' },
+  { href: '#entourage', label: 'Entourage' },
 ];
 
 export function Navigation({

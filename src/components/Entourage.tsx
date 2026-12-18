@@ -118,7 +118,7 @@ export function Entourage({ config }: EntourageProps) {
   );
 
   return (
-    <section id="parents" className="py-20 md:py-28 bg-white border-t border-rose-100 scroll-mt-16">
+    <section id="entourage" className="py-20 md:py-28 bg-white border-t border-rose-100 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="font-script text-2xl md:text-3xl text-rose-800 mb-2">With love and gratitude</p>
