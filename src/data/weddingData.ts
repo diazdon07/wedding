@@ -132,6 +132,7 @@ export const principalSponsors: { mr?: string; mrs?: string }[] = [
   { mr: 'Mr. Marlowe L. Tagle', mrs: 'Mrs. Jelyn May D. Tagle' },
   { mr: 'Mr. Jessie Moresco', mrs: 'Mrs. Anne Moresco' },
   { mr: 'Mr. Dyann Sebastian', mrs: 'Mrs. Marites Sebastian' },
+  { mr: 'Mr. Ruben Magpantay', mrs: 'Mrs. Maria Carmen Magpantay' },
   { mr: 'Mr. Ferdinand Cangayao ' },
   { mrs: 'Mrs. Emeteria G. Taburnal' },
   { mrs: 'Mrs. Crispina Rodelas' },
