@@ -45,7 +45,7 @@ export default function App() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0, rootMargin: '0px 0px -48px 0px' },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();

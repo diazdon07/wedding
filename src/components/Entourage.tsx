@@ -9,7 +9,7 @@ interface EntourageProps {
 const surnameParticles = new Set(['de', 'dela', 'del', 'san', 'santa', 'santo', 'sta', 'sto']);
 const cardRow = 'flex flex-wrap justify-center gap-4';
 const halfCard = 'w-full sm:w-[calc(50%-0.5rem)]';
-const memberCard = `h-35 ${halfCard}`;
+const memberCard = `min-h-40 ${halfCard}`;
 
 function isPrincipal(member: WeddingPartyMember) {
   const role = member.role.toLowerCase();
@@ -99,7 +99,7 @@ function ParentSide({
       </div>
       <div className={cardRow}>
         {parents.map((parent) => (
-          <ParentCard key={parent.role} parent={parent} className={`h-50 ${halfCard}`} />
+          <ParentCard key={parent.role} parent={parent} className={`min-h-52 ${halfCard}`} />
         ))}
       </div>
     </div>
@@ -145,7 +145,7 @@ export function Entourage({ config }: EntourageProps) {
           <div className={`${cardRow} mb-16`}>
             {principalSponsors.map((sponsor) => {
               const name = [sponsor.mr, sponsor.mrs].map((part) => part?.trim()).filter(Boolean).join(' & ');
-              return <ParentCard key={name} parent={{ name, role: '' }} className={`h-50 ${halfCard}`} />;
+              return <ParentCard key={name} parent={{ name, role: '' }} className={`min-h-52 ${halfCard}`} />;
             })}
           </div>
         </div>
@@ -158,7 +158,7 @@ export function Entourage({ config }: EntourageProps) {
 
         <div className={`${cardRow} max-w-3xl mx-auto mb-16`}>
           {principals.map((member) => (
-            <PrincipalCard key={member.name} member={member} className={`${halfCard}`} />
+            <PrincipalCard key={member.name} member={member} className={`min-h-64 ${halfCard}`} />
           ))}
         </div>
 
@@ -198,7 +198,7 @@ export function Entourage({ config }: EntourageProps) {
                     <h4 className="text-center text-xl font-serif text-slate-900 mb-4">{member.description}</h4>
                   )}
                 </div>
-                <MemberTile member={member} className="mt-auto h-35 w-full" />
+                <MemberTile member={member} className="mt-auto min-h-40 w-full" />
               </div>
             ))}
           </div>
@@ -206,7 +206,7 @@ export function Entourage({ config }: EntourageProps) {
             Flower Girls
           </p>
           <h4 className="text-center text-xl font-serif text-slate-900 mb-4">To Shower The Aisle With Flowers</h4>
-          <div className="bg-white lg:w-[calc(27%-0.5rem)] sm:w-full max-w-xl mx-auto p-6 rounded-2xl border border-rose-100/90 shadow-2xs text-center">
+          <div className="bg-white w-full max-w-xl mx-auto p-6 rounded-2xl border border-rose-100/90 shadow-2xs text-center">
             <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 mx-auto mb-3 flex items-center justify-center font-serif text-2xl font-medium text-rose-800">
               F
             </div>
