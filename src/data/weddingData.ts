@@ -192,10 +192,10 @@ export const faqItems = [
   //   question: 'What is the dress code?',
   //   answer: 'The dress code is Formal Attire & Casual. Principal sponsors are kindly requested to wear formal attire, while guests may dress in semi-formal or smart casual. Our suggested colors are optional, so feel free to wear any color you love.',
   // },
-  {
-    question: 'Are children invited?',
-    answer: 'We welcome children of all ages to join us for the celebration. But we kindly request that children be accompanied by an adult at all times.',
-  },
+  // {
+  //   question: 'Are children invited?',
+  //   answer: 'We welcome children of all ages to join us for the celebration. But we kindly request that children be accompanied by an adult at all times.',
+  // },
   {
     question: 'Is parking available at the venue?',
     answer: 'Yes! parking is available in Lipa Cathedral and Luntian Resort & Restaurant.',
