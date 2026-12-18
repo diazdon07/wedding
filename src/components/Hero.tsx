@@ -40,7 +40,10 @@ export function Hero({ config }: HeroProps) {
       {/* Hero Content */}
       <div className="relative z-10 max-w-4xl mx-auto text-center text-white px-4">
         {/* Calligraphy lead-in */}
-        <p className="hero-line font-script text-3xl md:text-5xl text-rose-200 mb-4 drop-shadow-xs">
+        <p className="hero-line font-script text-3xl md:text-5xl text-rose-200 mb-2 drop-shadow-xs">
+          You're invited to our wedding
+        </p>
+        <p className="hero-line text-xs md:text-sm uppercase tracking-[0.28em] text-rose-100/90 font-light mb-5">
           Together with their families
         </p>
 

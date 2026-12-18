@@ -23,7 +23,7 @@ export const defaultWeddingConfig: WeddingConfig = {
   brideName: 'Mich',
   groomName: 'Don',
   weddingDate: '2027-01-16T16:00:00', // A romantic September wedding
-  tagline: 'We invite you to celebrate our beginning with us',
+  tagline: "You're invited to our wedding",
   ceremonyVenue: 'Metropolitan Cathedral of San Sebastian',
   ceremonyAddress: 'Metropolitan Cathedral of San Sebastian C.M. Recto Ave, G Solis St, Lipa City, 4217 Batangas Philippines',
   ceremonyTime: '9:00 AM',
@@ -200,10 +200,10 @@ export const faqItems = [
     question: 'Is parking available at the venue?',
     answer: 'Yes! parking is available in Lipa Cathedral and Luntian Resort & Restaurant.',
   },
-  {
-    question: 'Can I bring a plus-one?',
-    answer: 'Due to venue capacity restrictions, plus-ones are only reserved for guests whose formal wedding invitation specifies "and Guest".',
-  },
+  // {
+  //   question: 'Can I bring a plus-one?',
+  //   answer: 'Due to venue capacity restrictions, plus-ones are only reserved for guests whose formal wedding invitation specifies "and Guest".',
+  // },
   {
     question: 'How do I share dietary restrictions?',
     answer: 'Please tell the couple or the wedding coordinator about any allergies, including gluten-free, nut-free, vegan, or dairy-free needs, before the celebration.',

@@ -34,7 +34,7 @@ export function PhotoGallery({ photos, onLikePhoto }: PhotoGalleryProps) {
   const currentLightboxPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
 
   return (
-    <section id="gallery" className="py-20 md:py-28 bg-[#FAF7F7] scroll-mt-16">
+    <section id="gallery" className="py-20 md:py-28 bg-white border-t border-rose-100 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
