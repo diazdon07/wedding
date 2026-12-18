@@ -12,7 +12,6 @@ const links = [
   { href: '#schedule', label: 'Schedule' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#details', label: 'Venue' },
-  { href: '#guestbook', label: 'Wishes' },
   { href: '#entourage', label: 'Entourage' },
 ];
 

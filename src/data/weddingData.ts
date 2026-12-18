@@ -188,10 +188,10 @@ export const weddingPartyMembers: WeddingPartyMember[] = [
 ];
 
 export const faqItems = [
-  {
-    question: 'What is the dress code?',
-    answer: 'The dress code is Formal Attire & Casual. Principal sponsors are kindly requested to wear formal attire, while guests may dress in semi-formal or smart casual. Our suggested colors are optional, so feel free to wear any color you love.',
-  },
+  // {
+  //   question: 'What is the dress code?',
+  //   answer: 'The dress code is Formal Attire & Casual. Principal sponsors are kindly requested to wear formal attire, while guests may dress in semi-formal or smart casual. Our suggested colors are optional, so feel free to wear any color you love.',
+  // },
   {
     question: 'Are children invited?',
     answer: 'We welcome children of all ages to join us for the celebration. But we kindly request that children be accompanied by an adult at all times.',
@@ -200,10 +200,11 @@ export const faqItems = [
     question: 'Is parking available at the venue?',
     answer: 'Yes! parking is available in Lipa Cathedral and Luntian Resort & Restaurant.',
   },
-  // {
-  //   question: 'Can I bring a plus-one?',
-  //   answer: 'Due to venue capacity restrictions, plus-ones are only reserved for guests whose formal wedding invitation specifies "and Guest".',
-  // },
+  {
+    question: `Is there anything you'd like us to give you as a wedding gift?`,
+    answer: `Your presence and prayers are already the greatest gifts we could ever ask for. But if you wish to give us something more, a monetary gift is one we suggest as we begin building our future together. With love and gratitude, thank you for being part of our special day
+`,
+  },
   {
     question: 'How do I share dietary restrictions?',
     answer: 'Please tell the couple or the wedding coordinator about any allergies, including gluten-free, nut-free, vegan, or dairy-free needs, before the celebration.',

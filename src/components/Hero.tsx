@@ -44,7 +44,7 @@ export function Hero({ config }: HeroProps) {
           You're invited to our wedding
         </p>
         <p className="hero-line text-xs md:text-sm uppercase tracking-[0.28em] text-rose-100/90 font-light mb-5">
-          Together with their families
+          Together with our beloved families
         </p>
 
         {/* Couple Names, written on like a signature */}
